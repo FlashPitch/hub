@@ -1,0 +1,18 @@
+# Secrets — jamais commités. Valeurs locales uniquement.
+.secrets/
+
+# Dépendances & build
+node_modules/
+dist/
+build/
+__pycache__/
+*.pyc
+
+# Logs & temporaire
+*.log
+.tmp/
+temp/
+
+# OS
+Thumbs.db
+.DS_Store
