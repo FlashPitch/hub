@@ -1,0 +1,62 @@
+# Bascules — les changements de direction
+
+> Toutes les autres sources portent des *états*. Celle-ci porte les *transitions* : ce qui a
+> changé de sens, pourquoi, et ce qui est mort avec.
+>
+> **Une bascule = un renversement.** Une décision qui ne renverse rien n'entre pas ici.
+> Format : `DATE | AVANT → APRÈS | pourquoi | TUE:` — ce qui est tué va dans `morts.md`.
+>
+> ⚠️ **`TUE:` ne s'écrit jamais de mémoire** : grep le corpus, statue sur chaque résultat.
+> Une nouvelle règle posée sans enterrer l'ancienne = la boucle de régression du 17/07.
+
+---
+
+**31/07 · Contexte : ancien hub → celui-ci** — 9 sources concurrentes, 69 KB au démarrage,
+45 % de faits périmés. **TUE:** l'injection de l'ancien `CLAUDE.md` + `MEMORY.md` · le Truth
+Engine comme source d'état · os-cockpit / PASSERELLE / agentic-os comme cerveau.
+*L'ancien hub reste en prod (VPS, dm-os, hermes, crons) — il devient l'archive.*
+
+**31/07 · content-writer → content-machine restauré** *(décidé, pas exécuté)* — le pipeline
+bout-en-bout avait été démonté : 7 étapes manuelles au lieu d'une commande. Base = version
+du **05/06**, avec sa clause « 6 règles inviolables, pas une de plus ».
+**TUE:** la découpe « 3 skills autonomes, pas d'orchestrateur » · le **jury adversarial** ·
+le test des 3 questions comme gate.
+
+**26/07 · PASSERELLE : chantier actif → arrêté** — verdict à l'usage ; la paralysie venait du
+statusLine ccusage, pas du hub. **TUE:** PASSERELLE comme socle unifié à finir.
+
+**17/07 · DA `@emiliencorbineau` : marque par défaut → page blanche (opt-in)** — 3ᵉ
+aller-retour en 17 jours, reverté le jour même. **TUE:**
+`feedback_video_comme_atelier_da_verrouillee_2026_07_01` · le point 1 de
+`feedback_doctrine_contenu_da_1x1_leads_2026_07_09`. *Ne jamais re-promouvoir la DA de marque
+en défaut en relisant une version antérieure.*
+
+**16/07 · Atelier : offre unique 197€ → Accompagnement 990€ devant** — le 197€ seul ne vendait
+plus. **TUE:** « offre unique 197€ » comme offre principale · la page `/accompagnement`
+legacy. *Le 197€ survit en option « je fais seul ».*
+
+**10/07 · Contenu : content-machine → 3 skills autonomes** — scripts jugés nuls.
+⚠️ **EN COURS DE REVERT** (voir 31/07) : c'est la cause mesurée de l'arrêt de production —
+elle a supprimé les étapes Veille et Choix-du-sujet.
+
+**04/07 · Auto-DM : ManyChat → dm-os** — reprise en main, 22 automations migrées.
+**TUE:** ManyChat en prod · le skill `manychat-create-auto-dm` comme chemin normal.
+
+**29/06 · Atlas : actif → mort** — pas de marché. **TUE:** la fiche, 13 facts, toute mention
+d'Atlas comme cible ou produit à relancer.
+
+**29/06 · Atelier : 87€/mois + 1190€ + 29€ → offre unique 197€** — trop d'offres.
+**TUE:** tous les prix antérieurs.
+
+**10/06 · Motion : motion-engine → HyperFrames** — V3 validée. **TUE:** motion-engine · Remotion.
+
+**19/05 · Atelier : 47€/mois → 87€/mois + 197€ à vie** — repricing. **TUE:** le 47€.
+
+**11/05 · Contenu : analytics référence → analytics prescriptif → REVERT** — une semaine de
+déclin, hooks formulaïques. **TUE:** les patterns W1-W7 et les 6 règles d'or comme checklist.
+🔴 **RÉCIDIVE le 31/07** : `content-writer` porte 40 formulations prescriptives sur 251 lignes
+(+53 % de densité vs content-machine). *Leçon écrite deux fois, jamais tenue — motif n°1 à
+surveiller.*
+
+**17/04 · VR : SaaS en dev → module pédagogique Atelier** — arrêt du dev.
+**TUE:** VR comme produit, tout backlog de dev VR.
