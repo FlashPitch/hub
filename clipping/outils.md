@@ -11,14 +11,45 @@
 | jdepoix/youtube-transcript-api | 7 981 | Transcript YouTube sans API key ni navigateur — pour repérer les moments **avant** de télécharger |
 | instaloader/instaloader | 13 016 | Aspiration Instagram (posts, reels, métadonnées) |
 
-## 2. Trouver les bons moments (le cœur du « clipping IA »)
+## 2. Trouver les bons moments — le maillon qui n'existe pas
 
-| Repo | ★ | Ce que ça fait | Remplace |
+**Conclusion de la recherche du 2026-08-01 : il n'y a pas de solution open source mature
+pour la détection de highlights.** Les repos crédibles sont soit académiques et abandonnés
+(2017-2021, < 500★), soit récents et peu validés (< 1 100★). C'est précisément le maillon
+que les SaaS gardent fermé — c'est là qu'est leur valeur.
+
+À écarter d'emblée (ce sont des **générateurs**, pas des découpeurs de source) :
+`ShortGPT`, `MoneyPrinter*`, `OStudi/short-video-generator-AI` — ils fabriquent un short à
+partir d'un sujet, avec voix TTS et B-roll de banque. Sans rapport avec notre besoin.
+
+Ce qui reste, avec leur vrai niveau de validation :
+
+| Repo | ★ | Ce que ça fait | Réserve |
 |---|---|---|---|
-| **zhouxiaoka/autoclip** | 6 245 | Extraction de highlights + montage assistés par IA | OpusClip, Klap |
-| **modelscope/FunClip** | 6 086 | Transcription + sous-titres + découpe assistée LLM, UI Gradio locale | Vizard |
-| WyattBlue/auto-editor | 4 649 | Coupe automatique des silences / temps morts | Descript |
-| RayVentura/ShortGPT | 7 747 | Framework d'automatisation de chaîne shorts/TikTok (expérimental) | — |
+| **ClipsAI/clipsai** | 524 | Bibliothèque Python : convertit une vidéo longue en clips | actif, mais petit |
+| **TaoRuijie/TalkNet-ASD** | 490 | Détection du locuteur actif — la brique du **recadrage 9:16 sur le sujet qui parle** | académique, mais c'est ce qu'utilisent les SaaS |
+| FujiwaraChoki/supoclip | 1 014 | « An open-source OpusClip alternative » | même auteur que MoneyPrinter |
+| Upload-Post/skill-autoshorts | 123 | Pipeline whisper → LLM → publication, **1 vidéo/jour, validation mobile, apprentissage sur l'engagement** | 123★ seulement, mais colle exactement à notre rythme |
+| WyattBlue/auto-editor | 4 649 | Coupe des silences (utile, mais ce n'est pas du scoring) | — |
+
+### Pourquoi OpusClip a échoué, et pourquoi c'est une bonne nouvelle
+
+OpusClip score sur du **« viral » générique**. Or notre critère n'est pas générique : il est
+écrit noir sur blanc dans le Google Doc de chaque campagne. John Malek veut des text-overlay
+memes et sanctionne le giveaway ; Zeds Dead exige qu'on dise Toronto et pas Red Rocks ;
+Lanah Cherry kicke les clips où on ne l'identifie pas.
+
+**Aucun SaaS ne lit le Doc de campagne.** C'est structurellement hors de leur portée — et
+c'est exactement ce qu'un LLM fait bien. Le scoring est donc la brique à écrire nous-mêmes :
+
+```
+yt-dlp (source) → whisperX (transcript timestampé au mot)
+    → LLM qui note les segments AU REGARD DU DOC DE CAMPAGNE
+    → ffmpeg (découpe + 9:16 + watermark + sous-titres)
+```
+
+Le seul morceau non trivial est le recadrage sur le locuteur → `TalkNet-ASD`. Tout le reste
+est du câblage.
 
 ## 3. Transcription et sous-titres
 
