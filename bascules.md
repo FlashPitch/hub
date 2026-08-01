@@ -11,6 +11,15 @@
 
 ---
 
+**01/08 · Clipping : scoring de highlights → montage de memes multi-plans** — en analysant la
+banque du sponsor John Malek (50 MP4), le format qui paie n'extrait rien d'une vidéo longue :
+il assemble 3-5 plans courts sous un texte, en 12-15 s. Le « maillon manquant » identifié la
+veille ne manquait pas — il était hors-sujet. Pipeline réel : `yt-dlp → ffmpeg`, 2 min/clip.
+**TUE:** le scoring de moments comme *maillon manquant prioritaire* (`clipping/outils.md` §2,
+déclassée, et sa « réserve » finale) · `autoclip`/`FunClip`/`clipsai` sur le chemin critique ·
+whisperX comme brique obligatoire du clipping *(il sert encore aux sous-titres)*.
+*Le scoring survit pour talking head et podcast — il n'est plus la priorité.*
+
 **31/07 · Contexte : ancien hub → celui-ci** — 9 sources concurrentes, 69 KB au démarrage,
 45 % de faits périmés. **TUE:** l'injection de l'ancien `CLAUDE.md` + `MEMORY.md` · le Truth
 Engine comme source d'état · os-cockpit / PASSERELLE / agentic-os comme cerveau.

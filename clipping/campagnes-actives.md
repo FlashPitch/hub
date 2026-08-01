@@ -18,10 +18,15 @@ League gère des vagues `week-1` / `week-2`).
 |---|---|---|---|---|---|---|---|
 | **1** | **CSGORoll** | `csgo-roll` | $150/100K | **14 %** | 256 | 100K | PayPal |
 | **2** | **SportsDream** | `raptor` | $200/100K | **26 %** | 207 | 100K | PayPal |
-| **3** | **John Malek** | `text-overlay-1` | $250/100K | 66 % | 221 | 100K | PayPal |
-| 4 | John Malek | `other-1` | $250/100K | 88 % | 221 | 100K | PayPal |
+| **3** | **John Malek** | `text-overlay-1` | $250/100K | 66 % → **67 %** (01/08) | 220 | 100K | PayPal |
+| 4 | John Malek | `other-1` | $250/100K | 88 % → **89 %** (01/08) | 220 | 100K | PayPal |
 | 5 | **Dave Asprey** | `3` | $125/100K | *non lu* | 114 | **50K** | PayPal |
 | 6 | Zeds Dead | `zeds-dead` | $100/100K | 72 % | **15** | 100K | PayPal |
+
+> 🔴 **Le budget se consomme, pas le compteur de jours.** Les deux bounties John Malek ont pris
+> **+1 point en 24 h**. À ce rythme `text-overlay-1` sature en ~33 j et `other-1` en ~11 j,
+> alors que la carte annonce 220 jours. *(2 points de mesure — fragile, mais ça inverse la
+> lecture : trier sur la barre de budget, jamais sur les jours restants.)*
 
 **CSGORoll est très en avance** : 14 % de budget consommé, 15 clips seulement pour 718 K
 vues — presque personne dessus, 256 jours devant. C'est le meilleur ratio marge/concurrence

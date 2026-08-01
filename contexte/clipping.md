@@ -1,60 +1,61 @@
 # clipping.net — mécanique et pièges
 
-> Terrain reconnu le **2026-07-31** (compte `Sonarezz` / izan.officiel@gmail.com).
-> Chiffres relus à la source ce jour-là. Au-delà de 14 j : revérifier avant d'affirmer.
+> Compte `Sonarezz`. Terrain reconnu le **31/07**, soumission et doc plateforme relues
+> le **01/08**. Au-delà de 14 j : revérifier.
 
 ## Comment on est payé
 
-| Modèle | Ce que ça veut dire |
-|---|---|
-| **Payrate** | taux fixe par vue. `$250/100K` = $2,50 / 1 000 vues |
-| **Pot-style** | part du pot au prorata de tes vues. 20 % des vues = 20 % du budget |
+**Payrate** = taux fixe par vue (`$250/100K` = $2,50 / 1 000 vues).
+**Pot-style** = part du pot au prorata (20 % des vues = 20 % du budget).
 
-**Deux seuils cumulatifs, pas un** — c'est le point le plus mal compris :
+**Deux seuils cumulatifs, pas un** — le point le plus mal compris :
 - **par post** : un clip doit passer **1 000 vues** pour que ses vues comptent ;
-- **au total** : le « Min X views to qualify » de la carte est le **cumul sur toute la
-  campagne**, pas par clip. Il va de 25 K à 700 K selon la campagne.
+- **au total** : le « Min X views to qualify » est le **cumul sur toute la campagne**,
+  pas par clip. De 25 K à 700 K selon la campagne.
 
-Paiement jamais instantané : fin de campagne → review qualité → validation sponsor.
-Méthode imposée par campagne (PayPal, crypto) — aucune alternative. Vues rafraîchies
+Paiement en fin de campagne : review qualité → validation sponsor. Vues rafraîchies
 **toutes les 12 h**. YouTube compte les *engaged views*, pas les impressions.
 
 ## Les trois pièges déjà payés
 
-1. **La carte de listing ment.** *Montana Tucker* s'affiche `Active · 822 days left ·
-   $250/100k` alors que sa bounty est `Disabled` et son budget **100 % filled** : elle ne
-   paie plus rien. La vérité est dans la fiche, bloc **Bounties** : statut de chaque bounty
-   + barre `% filled` (vert = sain, jaune ≈ 88 %, plein = mort). **Ne jamais trier sur le
-   listing.**
-2. **Le Doc meurt avec la campagne.** Celui de Montana Tucker renvoie 404. Un Doc
-   inaccessible = campagne à écarter, pas un bug.
+1. **La carte de listing ment.** *Montana Tucker* : `Active · 822 days left · $250/100k`
+   alors que sa bounty est `Disabled`, budget **100 % filled**. La vérité est dans le bloc
+   **Bounties** de la fiche : statut + barre `% filled`. **Ne jamais trier sur le listing** —
+   et trier sur le budget, pas sur les jours restants.
+2. **Le Doc meurt avec la campagne** (Montana Tucker → 404). Doc inaccessible = campagne
+   à écarter, pas un bug.
 3. **Google Docs rend son texte en canvas** → `get_page_text` revient vide. Passer par
-   `https://docs.google.com/document/d/<ID>/mobilebasic`, qui sert du HTML pur.
+   `docs.google.com/document/d/<ID>/mobilebasic`, qui sert du HTML pur.
 
 ## Repères d'URL
 
 ```
-/dashboard/campaigns              listing (71 campagnes au 2026-07-31)
-/dashboard/campaigns?q=<terme>    recherche filtrée, état dans l'URL
-/dashboard/campaigns/<slug>       fiche — slug type: john-malek-x-clipping
-/dashboard/accounts               comptes sociaux liés
+/dashboard/campaigns          listing (71 campagnes au 31/07)
+/dashboard/campaigns/<slug>   fiche — slug type: john-malek-x-clipping
+/dashboard/clips              clips soumis + statut
+/dashboard/accounts           comptes sociaux liés
+/docs/clippers/rules          règles plateforme (accordéons — cliquer pour lire)
 ```
 
-Sur la fiche : un bandeau **Warning** daté peut porter une consigne du sponsor
-(ex. John Malek, 12 juil.) — c'est un canal d'annonces vivant, à relire avant de produire.
+Le bandeau **Warning** de la fiche porte les consignes du sponsor — à relire avant de produire.
 
-## Prérequis bloquants avant toute soumission
+## Soumettre — le geste que tout le monde oublie
 
-`Upload` renvoie « Setup required » tant que les deux ne sont pas faits :
-1. **méthode de paiement** (PayPal) renseignée ;
-2. **au moins un compte social lié ET vérifié** (YouTube / Instagram / TikTok).
+**Prérequis** : `Upload` reste « Setup required » sans PayPal **et** un compte social
+lié+vérifié. Faits depuis le 01/08 (`@kindnessdaily.hq`).
 
-Au 2026-07-31 : **aucun compte lié**, aucun paiement configuré. Rien ne peut être soumis.
+Publier ne suffit pas : sans soumission le clip n'est **pas tracké**. Fiche → `Upload Clip` →
+coller l'URL **canonique** `tiktok.com/@compte/video/<id>`, jamais le lien court
+`vm.tiktok.com`. La plateforme valide le compte (`✓ URL match`). **La bounty est obligatoire**,
+bouton grisé sans elle, et le choix ne se rattrape pas. Statut : `TRACKING` + badge `Under 1K`.
 
-## Règles de la plateforme qui contraignent l'automatisation
+## Règles qui contraignent l'automatisation
 
 - « low-quality, **blatantly automated**, or low-effort posts » → retrait de la campagne.
-- **Pas de doublon sur un même compte** (la règle vise le compte, pas le réseau).
-- **Audience matching** : une campagne « English audience » exige 50 %+ d'audience de pays
-  anglophones. C'est ici que se joue le routage par pays.
+- **Pas de doublon sur un même compte** (vise le compte, pas le réseau).
+- **Audience matching — conditionnel, jamais universel.** `/docs/clippers/rules` interdit de
+  soumettre à une campagne **qui exige** une audience non conforme ; les « 50 %+ anglophones »
+  sont un *exemple*, pas la loi. Une campagne sans exigence affichée n'en impose aucune
+  (John Malek, vérifié 01/08).
 - Posts publics jusqu'au paiement — les clients revérifient après la fin de campagne.
+- **Staff decisions are final.**

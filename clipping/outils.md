@@ -11,7 +11,14 @@
 | jdepoix/youtube-transcript-api | 7 981 | Transcript YouTube sans API key ni navigateur — pour repérer les moments **avant** de télécharger |
 | instaloader/instaloader | 13 016 | Aspiration Instagram (posts, reels, métadonnées) |
 
-## 2. Trouver les bons moments — le maillon qui n'existe pas
+## 2. Trouver les bons moments — hors du chemin critique depuis le 01/08
+
+> ⚠️ **Cette section a été déclassée.** Le format qui paie sur John Malek (`text-overlay meme`)
+> n'extrait pas le meilleur moment d'une vidéo longue : il **assemble 3-5 plans courts** sous un
+> texte, en 12-15 s. Aucun scoring de highlights n'y sert. Le pipeline réellement utilisé le
+> 01/08 est `yt-dlp → ffmpeg` (`Desktop\clipping\build.py`), et il produit un clip en 2 minutes.
+> Ce qui suit reste valable pour les formats **talking head / podcast**, pas pour le meme.
+> Détail : `bascules.md` (01/08) et `clipping/john-malek.md`.
 
 **Conclusion de la recherche du 2026-08-01 : il n'y a pas de solution open source mature
 pour la détection de highlights.** Les repos crédibles sont soit académiques et abandonnés
