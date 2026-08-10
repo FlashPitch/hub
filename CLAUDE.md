@@ -23,7 +23,7 @@ dire.
 | **Atelier** — formation 197€ + accompagnement 990€ | `maintenant/atelier.md` | `contexte/atelier.md` |
 | **Contenu** — Instagram, auto-DM, publication | `maintenant/contenu.md` | `contexte/acquisition.md` |
 | **Clients locaux** — agence web, mandataire auto | `maintenant/clients.md` | `contexte/clients.md` |
-| **Clipping** — clips payés à la vue (clipping.net) | `maintenant/clipping.md` | `contexte/clipping.md` + `clipping/` |
+| **Clipping** — clips payés à la vue (clipping.net, contentrewards.com) | `maintenant/clipping.md` | `contexte/{clipping,whop}.md` + `clipping/` |
 
 Infra (VPS, services, secrets) → `contexte/infra.md`
 
