@@ -25,11 +25,18 @@ whisperX comme brique obligatoire du clipping *(il sert encore aux sous-titres)*
 Engine comme source d'état · os-cockpit / PASSERELLE / agentic-os comme cerveau.
 *L'ancien hub reste en prod (VPS, dm-os, hermes, crons) — il devient l'archive.*
 
-**31/07 · content-writer → content-machine restauré** *(décidé, pas exécuté)* — le pipeline
-bout-en-bout avait été démonté : 7 étapes manuelles au lieu d'une commande. Base = version
-du **05/06**, avec sa clause « 6 règles inviolables, pas une de plus ».
+**31/07 · content-writer → content-machine restauré** *(EXÉCUTÉ le 01/08, commit `9b4ca090`)* —
+le pipeline bout-en-bout avait été démonté : 7 étapes manuelles au lieu d'une commande.
 **TUE:** la découpe « 3 skills autonomes, pas d'orchestrateur » · le **jury adversarial** ·
-le test des 3 questions comme gate.
+le test des 3 questions comme gate · `content-writer` (absorbé, archivé) · l'ancienne veille
+(15 `gh search` + 5 WebSearch) · le chemin `wiki/5-RESSOURCES/hooks-bank/` (fantôme).
+*Le BOFU survit (décision d'Emilien du 01/08) : jugé aux DM/RDV, jamais au reach.*
+⚠️ **Le motif du 31/07 était en partie faux** : le « ÷6 de reach » comparait des moyennes
+polluées par des virals (médianes réelles : mars 1 454 · juin 2 340 · juillet 1 520). Le
+démontage du pipeline coûte de la **cadence**, pas du reach — le 17-19/07 fait 11 137 / 5 264 /
+4 478 avec le pipeline déjà démonté. La rupture du 23/07 est réelle (médiane 2 075 → 560) mais
+elle est confondue avec le retrait du CTA « commente [MOT] » : 100-298 commentaires avant,
+0-22 après.
 
 **26/07 · PASSERELLE : chantier actif → arrêté** — verdict à l'usage ; la paralysie venait du
 statusLine ccusage, pas du hub. **TUE:** PASSERELLE comme socle unifié à finir.
