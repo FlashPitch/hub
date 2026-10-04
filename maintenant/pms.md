@@ -11,7 +11,8 @@
 - **Repo** : `Desktop\Projets Dev\pms-conciergerie` — `CLAUDE.md`, `IMPLEMENTATION_PLAN.md`,
   veille dans `docs/`. Aucun code au 04/10.
 - **Prochain geste** : jalon J0 du plan (fondations), dans une session ouverte sur le repo.
-- **Bloqué sur Emilien** : projet Supabase en région UE, compte bac à sable Channex, suite
-  des fichiers de l'associé.
+- **Pile** : Lovable synchronisé avec GitHub, arrière-plan Supabase par Lovable.
+- **Bloqué sur Emilien** : projet Lovable et sa synchro GitHub, compte bac à sable Channex,
+  suite des fichiers de l'associé.
 - 🔴 **Seuil** : 173 à 434 logements facturés pour un ou deux revenus de 3 000 € (calcul du
   04/10, hors IA et WhatsApp). Aucune conciergerie cliente nommée à ce jour.
