@@ -11,6 +11,17 @@
 
 ---
 
+**04/10 · Hub : quatre projets actifs → un seul, le PMS conciergerie** — proposition d'un
+associé le 03/10 : il tient une conciergerie et vend, Emilien construit. Décision d'Emilien le
+04/10 : « tous mes projets sont en pause, c'est lui mon unique projet ».
+**TUE:** Atelier, Contenu, Clients locaux et Clipping comme *projets actifs* (table de
+`CLAUDE.md`) · la restauration de content-machine comme chantier en cours
+(`maintenant/contenu.md`) · « le trafic remontera quand la cadence reprendra » comme attente
+(`maintenant/atelier.md`) : aucune reprise n'est planifiée · le déblocage Whop comme tâche en
+attente (`maintenant/clipping.md`).
+*En pause, pas morts : rien ne va dans `morts.md`. Les quatre `maintenant/` restent datés du
+31/07 et du 11/08, donc périmés et le disant. Rien n'est coupé en prod (dm-os, hermes, crons).*
+
 **01/08 · Clipping : scoring de highlights → montage de memes multi-plans** — en analysant la
 banque du sponsor John Malek (50 MP4), le format qui paie n'extrait rien d'une vidéo longue :
 il assemble 3-5 plans courts sous un texte, en 12-15 s. Le « maillon manquant » identifié la

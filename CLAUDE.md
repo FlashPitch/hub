@@ -16,14 +16,16 @@ tort, dire quand c'est incertain, pointer les angles morts même sans qu'il dema
 flatterie, pas d'adoucissement. S'il cherche de la validation plutôt que la vérité, le lui
 dire.
 
-## Projets actifs
+## Projets
+
+**Un seul projet actif depuis le 2026-10-04** (voir `bascules.md`) :
 
 | Projet | Où on en est | Comment ça marche |
 |---|---|---|
-| **Atelier** — formation 197€ + accompagnement 990€ | `maintenant/atelier.md` | `contexte/atelier.md` |
-| **Contenu** — Instagram, auto-DM, publication | `maintenant/contenu.md` | `contexte/acquisition.md` |
-| **Clients locaux** — agence web, mandataire auto | `maintenant/clients.md` | `contexte/clients.md` |
-| **Clipping** — clips payés à la vue (clipping.net, contentrewards.com) | `maintenant/clipping.md` | `contexte/{clipping,whop}.md` + `clipping/` |
+| **PMS conciergerie** — logiciel pour conciergeries, avec un associé | `maintenant/pms.md` | repo `Desktop\Projets Dev\pms-conciergerie` |
+
+**En pause, pas morts** — ne rien en relancer de notre initiative : Atelier, Contenu, Clients
+locaux, Clipping. États dans `maintenant/`, mécanique dans `contexte/` et `clipping/`.
 
 Infra (VPS, services, secrets) → `contexte/infra.md`
 
