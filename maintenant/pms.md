@@ -1,6 +1,6 @@
 # PMS conciergerie — MAINTENANT
 
-> Vérifié le **2026-10-05** à la source : décisions d'Emilien, repo local et GitHub. Budget : 1 200 caractères.
+> Vérifié le **2026-10-05** à la source : décisions d'Emilien, repo local et GitHub.
 
 - **Seul projet actif depuis le 04/10.** Logiciel pour conciergeries de location courte
   durée, avec un associé (28 logements) qui vend et sert de premier terrain de test.
