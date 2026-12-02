@@ -1,0 +1,78 @@
+name: Cle de reparation Windows 11
+
+on:
+  push:
+    branches: [cle-reparation-windows]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Outils
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq wimtools cabextract zip
+
+      - name: Trouver l'image Windows 11 (francais, x64)
+        run: |
+          set -e
+          curl -fsSL -o products.cab "https://go.microsoft.com/fwlink/?linkid=2156292"
+          cabextract -q products.cab
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          root = ET.parse("products.xml").getroot()
+          best = None
+          for f in root.iter("File"):
+              g = lambda t: (f.findtext(t) or "")
+              if g("LanguageCode").lower() == "fr-fr" and g("Architecture") == "x64" \
+                 and "CLIENTCONSUMER" in g("FileName").upper():
+                  best = f
+          if best is None:
+              raise SystemExit("Image fr-fr x64 introuvable")
+          url = best.findtext("FilePath")
+          print("Image :", best.findtext("FileName"))
+          open("esd_url.txt", "w").write(url)
+          open("esd_sha1.txt", "w").write((best.findtext("Sha1") or "").lower())
+          PY
+
+      - name: Telecharger l'image (environ 4 Go)
+        run: |
+          set -e
+          curl -fL --retry 3 -o win.esd "$(cat esd_url.txt)"
+          SHA=$(cat esd_sha1.txt)
+          if [ -n "$SHA" ]; then echo "$SHA  win.esd" | sha1sum -c -; fi
+
+      - name: Extraire uniquement les fichiers de demarrage et de reparation
+        run: |
+          set -e
+          wimlib-imagex info win.esd | tee info.txt
+          idx_of() { wimlib-imagex info win.esd | awk -v n="$1" '/^Index:/{i=$2} /^Name:/{ if (index($0,n)) {print i; exit} }'; }
+          MEDIA=$(idx_of "Windows Setup Media")
+          PE=$(idx_of "Windows PE")
+          SETUP=$(idx_of "Windows Setup (")
+          echo "media=$MEDIA pe=$PE setup=$SETUP"
+          mkdir -p CLE
+          wimlib-imagex apply win.esd "$MEDIA" CLE
+          wimlib-imagex export win.esd "$PE" CLE/sources/boot.wim --compress=LZX
+          wimlib-imagex export win.esd "$SETUP" CLE/sources/boot.wim --boot
+          rm -f win.esd
+          du -sh CLE
+          ls CLE CLE/efi/boot CLE/sources | head -50
+          test -f CLE/efi/boot/bootx64.efi
+          test -f CLE/efi/microsoft/boot/bcd
+          (cd CLE && zip -qr ../cle-windows.zip .)
+          ls -lh cle-windows.zip
+
+      - name: Publier le zip
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete cle-windows --yes --cleanup-tag -R "$GITHUB_REPOSITORY" || true
+          gh release create cle-windows cle-windows.zip -R "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" --title "Cle de reparation Windows 11" \
+            --notes "Decompresser et copier le CONTENU du dossier a la racine d'une cle USB en FAT32."
